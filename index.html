@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมคณิตศาสตร์ A-Math</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="falling-stars" id="fallingStars"></div>
+    <div class="anime-effect" id="animeEffect">
+        <div class="anime-container">
+            <div class="anime-score">
+                <h2>⏰ หมดเวลา!</h2>
+                <div class="score-display">
+                    <p class="score-label">คะแนนของคุณ</p>
+                    <p class="score-number" id="animeScore">0</p>
+                </div>
+                <div class="anime-particles"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎮 เกมคณิตศาสตร์</h1>
+            <p class="subtitle">A-Math Game</p>
+            <button id="leaderboardBtn" class="leaderboard-toggle">🏆 อันดับคะแนน</button>
+        </div>
+        
+        <div class="game-info">
+            <div class="info-item">
+                <label>⭐ คะแนน</label>
+                <span id="score">0</span>
+            </div>
+            <div class="info-item">
+                <label>⏱️ เวลา</label>
+                <div class="time-selector">
+                    <select id="timeSelect">
+                        <option value="30">30 วินาที</option>
+                        <option value="60" selected>60 วินาที</option>
+                        <option value="90">90 วินาที</option>
+                        <option value="120">120 วินาที</option>
+                    </select>
+                    <span id="timer">60</span><span class="unit">วินาที</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <label>🎯 ระดับความยาก</label>
+                <select id="difficulty">
+                    <option value="easy">ง่าย</option>
+                    <option value="medium" selected>ปานกลาง</option>
+                    <option value="hard">ยาก</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="problem">
+                <span id="problem" class="problem-text">0 + 0</span>
+            </div>
+
+            <div class="answer-input">
+                <input type="number" id="answer" placeholder="พิมพ์คำตอบของคุณ" autofocus>
+                <button id="submitBtn">ตรวจสอบ</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="game-controls">
+            <button id="startBtn" class="btn-primary">🚀 เริ่มเกม</button>
+            <button id="resetBtn" class="btn-secondary">🔄 รีเซ็ต</button>
+        </div>
+
+        <div class="game-over" id="gameOver" style="display: none;">
+            <div class="game-over-content">
+                <h2>🎉 เกมจบแล้ว!</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <p class="stat-label">คะแนนสุดท้าย</p>
+                        <p class="stat-value" id="finalScore">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-label">โจทย์ที่แก้ได้</p>
+                        <p class="stat-value" id="problemsSolved">0</p>
+                    </div>
+                </div>
+                <button id="playAgainBtn" class="btn-primary">🎮 เล่นอีกครั้ง</button>
+            </div>
+        </div>
+
+        <div class="leaderboard-modal" id="leaderboardModal" style="display: none;">
+            <div class="leaderboard-content">
+                <div class="leaderboard-header">
+                    <h2>🏆 อันดับคะแนนสูงสุด</h2>
+                    <button id="closeLeaderboard" class="close-btn">✕</button>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <p class="no-scores">ยังไม่มีคะแนน</p>
+                </div>
+                <button id="clearLeaderboard" class="btn-secondary">🗑️ ลบทั้งหมด</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
