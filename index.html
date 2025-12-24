@@ -3,107 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เกมคณิตศาสตร์ A-Math</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <title>SUDOKU! 🌈</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="stars"></div>
-    <div class="falling-stars" id="fallingStars"></div>
-    <div class="anime-effect" id="animeEffect">
-        <div class="anime-container">
-            <div class="anime-score">
-                <h2>⏰ หมดเวลา!</h2>
-                <div class="score-display">
-                    <p class="score-label">คะแนนของคุณ</p>
-                    <p class="score-number" id="animeScore">0</p>
-                </div>
-                <div class="anime-particles"></div>
-            </div>
-        </div>
-    </div>
-    
+    <div class="background-animation"></div>
     <div class="container">
-        <div class="header">
-            <h1>🎮 เกมคณิตศาสตร์</h1>
-            <p class="subtitle">A-Math Game</p>
-            <button id="leaderboardBtn" class="leaderboard-toggle">🏆 อันดับคะแนน</button>
-        </div>
-        
-        <div class="game-info">
-            <div class="info-item">
-                <label>⭐ คะแนน</label>
-                <span id="score">0</span>
+        <div id="menuScreen" class="screen active">
+            <h1 class="title rainbow-text">🎮 SUDOKU!</h1>
+            <p class="subtitle">⚡ เลือกระดับความยาก ⚡</p>
+            <div class="level-selection">
+                <button class="level-btn easy" data-level="easy">
+                    <span class="level-icon">🟢</span>
+                    <span class="level-name">ง่าย</span>
+                    <span class="level-desc">ลบ 30 ช่อง</span>
+                </button>
+                <button class="level-btn medium" data-level="medium">
+                    <span class="level-icon">🟡</span>
+                    <span class="level-name">ปานกลาง</span>
+                    <span class="level-desc">ลบ 50 ช่อง</span>
+                </button>
+                <button class="level-btn hard" data-level="hard">
+                    <span class="level-icon">🔴</span>
+                    <span class="level-name">ยาก</span>
+                    <span class="level-desc">ลบ 60 ช่อง</span>
+                </button>
             </div>
-            <div class="info-item">
-                <label>⏱️ เวลา</label>
-                <div class="time-selector">
-                    <select id="timeSelect">
-                        <option value="30">30 วินาที</option>
-                        <option value="60" selected>60 วินาที</option>
-                        <option value="90">90 วินาที</option>
-                        <option value="120">120 วินาที</option>
-                    </select>
-                    <span id="timer">60</span><span class="unit">วินาที</span>
+            <div class="total-stats">
+                <div class="stat">
+                    <span class="stat-label">รวมคะแนน:</span>
+                    <span id="totalScore" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">ด่านที่ผ่าน:</span>
+                    <span id="completedLevels" class="stat-value">0</span>
                 </div>
             </div>
-            <div class="info-item">
-                <label>🎯 ระดับความยาก</label>
-                <select id="difficulty">
-                    <option value="easy">ง่าย</option>
-                    <option value="medium" selected>ปานกลาง</option>
-                    <option value="hard">ยาก</option>
-                </select>
-            </div>
         </div>
 
-        <div class="game-area" id="gameArea">
-            <div class="problem">
-                <span id="problem" class="problem-text">0 + 0</span>
-            </div>
-
-            <div class="answer-input">
-                <input type="number" id="answer" placeholder="พิมพ์คำตอบของคุณ" autofocus>
-                <button id="submitBtn">ตรวจสอบ</button>
-            </div>
-
-            <div id="feedback" class="feedback"></div>
-        </div>
-
-        <div class="game-controls">
-            <button id="startBtn" class="btn-primary">🚀 เริ่มเกม</button>
-            <button id="resetBtn" class="btn-secondary">🔄 รีเซ็ต</button>
-        </div>
-
-        <div class="game-over" id="gameOver" style="display: none;">
-            <div class="game-over-content">
-                <h2>🎉 เกมจบแล้ว!</h2>
-                <div class="stats">
-                    <div class="stat-item">
-                        <p class="stat-label">คะแนนสุดท้าย</p>
-                        <p class="stat-value" id="finalScore">0</p>
-                    </div>
-                    <div class="stat-item">
-                        <p class="stat-label">โจทย์ที่แก้ได้</p>
-                        <p class="stat-value" id="problemsSolved">0</p>
+        <div id="gameScreen" class="screen">
+            <div class="sea-container">
+                <div class="sea"></div>
+                <div id="ship" class="ship">
+                    <div class="ship-body">
+                        <div class="ship-sail"></div>
+                        <div class="ship-deck"></div>
                     </div>
                 </div>
-                <button id="playAgainBtn" class="btn-primary">🎮 เล่นอีกครั้ง</button>
+                <div class="waves wave-1"></div>
+                <div class="waves wave-2"></div>
+                <div class="waves wave-3"></div>
             </div>
+
+            <div class="game-header">
+                <h1 class="rainbow-text">🎮 SUDOKU!</h1>
+                <button class="back-btn" id="backBtn">← กลับ</button>
+            </div>
+            
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">ระดับ:</span>
+                    <span id="levelDisplay" class="value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="label">เวลา:</span>
+                    <span id="timer" class="value">00:00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="solveBtn" class="btn-secondary">แสดงคำตอบ</button>
+                <button id="resetBtn" class="btn-secondary">รีเซ็ต</button>
+            </div>
+            
+            <div id="sudokuGrid" class="sudoku-grid"></div>
+            <div id="message" class="message"></div>
         </div>
 
-        <div class="leaderboard-modal" id="leaderboardModal" style="display: none;">
-            <div class="leaderboard-content">
-                <div class="leaderboard-header">
-                    <h2>🏆 อันดับคะแนนสูงสุด</h2>
-                    <button id="closeLeaderboard" class="close-btn">✕</button>
+        <div id="resultScreen" class="screen">
+            <div class="result-content">
+                <h1 class="result-title rainbow-text">🎉 SUDOKU! SUCCESS!</h1>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="result-label">ระดับ:</span>
+                        <span id="resultLevel" class="result-value"></span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">เวลา:</span>
+                        <span id="resultTime" class="result-value"></span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">คะแนน:</span>
+                        <span id="resultPoints" class="result-value"></span>
+                    </div>
                 </div>
-                <div class="leaderboard-list" id="leaderboardList">
-                    <p class="no-scores">ยังไม่มีคะแนน</p>
+                <div class="result-progress">
+                    <div class="progress-item">
+                        <span>ด่าน</span>
+                        <span id="currentLevel" class="progress-number">1/3</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
                 </div>
-                <button id="clearLeaderboard" class="btn-secondary">🗑️ ลบทั้งหมด</button>
+                <div class="result-buttons">
+                    <button id="nextBtn" class="btn-primary">ด่านถัดไป ➜</button>
+                    <button id="menuBtn" class="btn-secondary">กลับเมนู</button>
+                </div>
             </div>
         </div>
     </div>
