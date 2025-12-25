@@ -1,79 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>A-Math</title>
-	<link rel="stylesheet" href="style.css" />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-	<meta name="theme-color" content="#6c7cff">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบวัดขนาดรองเท้า</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-	<!-- แถบสีรุ้งด้านบน -->
-	<div class="rainbow-top" aria-hidden="true"></div>
+    <div class="background-animation"></div>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="header-glow"></div>
+            <h1 class="title-shine">👟 ระบบวัดขนาดรองเท้า 👟</h1>
+            <p class="subtitle">✨ วัดขนาดรองเท้าของคุณและดูโมเดล 3D ✨</p>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="input-section glass-effect">
+                <div class="section-header">
+                    <h2>💎 ข้อมูลรองเท้า 💎</h2>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="width">📏 กว้าง (ซม.)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="width" placeholder="10" step="0.1" min="1" max="20">
+                            <span class="input-glow"></span>
+                        </div>
+                        <span class="input-hint">ความกว้างของเท้า</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="length">📐 ยาว (ซม.)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="length" placeholder="25" step="0.1" min="1" max="35">
+                            <span class="input-glow"></span>
+                        </div>
+                        <span class="input-hint">ความยาวของเท้า</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="height">📊 สูง (ซม.)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="height" placeholder="12" step="0.1" min="1" max="20">
+                            <span class="input-glow"></span>
+                        </div>
+                        <span class="input-hint">ความสูงของรองเท้า</span>
+                    </div>
 
-	<div class="container">
-		<h1><span class="logo">A‑Math</span></h1>
-
-		<!-- รถวิ่งบนหน้า -->
-		<div class="car-track" aria-hidden="true"><div class="car">🚗</div></div>
-
-		<div class="controls">
-			<label><input type="checkbox" value="+" checked /> +</label>
-			<label><input type="checkbox" value="-" checked /> -</label>
-			<label><input type="checkbox" value="*" checked /> ×</label>
-			<label><input type="checkbox" value="/" /> ÷</label>
-
-			<select id="difficulty">
-				<option value="easy">ง่าย</option>
-				<option value="medium" selected>ปานกลาง</option>
-				<option value="hard">ยาก</option>
-			</select>
-
-			<select id="mode">
-				<option value="classic" selected>โหมด: คลาสสิค</option>
-				<option value="time-attack">โหมด: Time‑Attack</option>
-				<option value="exam">โหมด: Exam</option>
-			</select>
-
-			<label id="examOptions" class="exam-options" style="display:none;">
-				จำนวนข้อ <input id="examCount" type="number" min="5" max="100" value="10" style="width:64px" />
-			</label>
-
-			<button id="startBtn">เริ่ม</button>
-			<button id="resetBtn">รีเซ็ต</button>
-		</div>
-
-		<div class="status">
-			<div>เวลา: <span id="timer">0</span>s</div>
-			<div>คะแนน: <span id="score">0</span></div>
-			<div>Best: <span id="best">0</span></div>
-		</div>
-
-		<!-- new quick UI: streak, multiplier, sound, time-bar, hint -->
-		<div class="quick-ui">
-			<div class="streak">สตรีค: <span id="streak">0</span></div>
-			<div class="multiplier">x<span id="mult">1</span></div>
-			<button id="soundToggle" class="sound-btn" aria-pressed="true" title="ปิด/เปิดเสียง">🔊</button>
-		</div>
-		<div class="progress"><div id="timeBar" class="time-bar"></div></div>
-		<div class="hint">กดเลข 1–4 เลือกคำตอบ • Space เริ่ม • Esc รีเซ็ต</div>
-
-		<div class="game">
-			<div id="question" class="question">กดเริ่มเพื่อเล่น</div>
-			<div id="choices" class="choices"></div>
-		</div>
-
-		<div id="examReview" class="exam-review" style="display:none"></div>
-
-		<div id="confetti" class="confetti" aria-hidden="true"></div>
-
-		<!-- เพิ่ม: Neon blobs และ sparkles container -->
-		<div class="neon-blob blob1" aria-hidden="true"></div>
-		<div class="neon-blob blob2" aria-hidden="true"></div>
-		<div class="sparkles" aria-hidden="true"></div>
-	</div>
-
-	<script src="game.js"></script>
+                    <div class="input-group">
+                        <label for="standard">🌍 มาตรฐาน</label>
+                        <div class="input-wrapper">
+                            <select id="standard">
+                                <option value="eu">EU (ยุโรป)</option>
+                                <option value="us">US (อเมริกา)</option>
+                                <option value="uk">UK (อังกฤษ)</option>
+                            </select>
+                            <span class="input-glow"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-generate premium-btn" onclick="generateShoe()">
+                        <span class="btn-text">✨ สร้างโมเดลรองเท้า ✨</span>
+                        <span class="btn-shine"></span>
+                    </button>
+                    <button class="btn-reset premium-btn danger" onclick="resetForm()">
+                        <span class="btn-text">🔄 รีเซ็ต</span>
+                        <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="canvas-wrapper glass-effect">
+            <div class="canvas-header">
+                <h3>🎨 โมเดล 3D</h3>
+            </div>
+            <div id="canvas-container"></div>
+        </div>
+        
+        <div id="shoe-info" class="shoe-info-card premium-card"></div>
+    </div>
+    
+    <script src="script.js"></script>
 </body>
 </html>
